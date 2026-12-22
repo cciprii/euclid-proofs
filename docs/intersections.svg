@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="390" viewBox="0 0 1440 484">
+  <title>Both choices of C give the same three lengths</title>
+  <style>.compass { fill: none; stroke-width: 2 }
+.teal { stroke: #11665e }
+.clay { stroke: #b2542e }
+polygon, .base, .tick { stroke: #1d3534; stroke-width: 3; fill: none; stroke-linejoin: round }
+.complete { fill: #b5dccc; fill-opacity: .55 }
+.pin { fill: #1d3534; stroke: white; stroke-width: 1.5 }
+text { font: italic 25px Georgia, serif; text-anchor: middle; dominant-baseline: central; fill: #1d3534 }
+</style>
+  <rect width="1440" height="484" fill="#fffef9"/>
+  <path d="M720 32 V452" stroke="#d3dbd3" stroke-width="2"/>
+  <g>
+<circle class="compass teal" cx="258" cy="240" r="204" pathLength="1">
+</circle>
+<circle class="compass clay" cx="462" cy="240" r="204" pathLength="1">
+</circle>
+<polygon points="258,240 462,240 360,63.330" pathLength="1" class="complete">
+</polygon>
+<path class="base" d="M258,240 L462,240">
+</path>
+<path class="tick" transform="translate(360 240) rotate(0)" d="M0 -7 V7">
+</path>
+<path class="tick" transform="translate(411 151.665) rotate(-120.000)" d="M0 -7 V7">
+</path>
+<path class="tick" transform="translate(309 151.665) rotate(120.000)" d="M0 -7 V7">
+</path>
+<circle class="pin" cx="258" cy="240" r="5">
+</circle>
+    <text x="242" y="266">A</text>
+<circle class="pin" cx="462" cy="240" r="5">
+</circle>
+    <text x="478" y="266">B</text>
+<circle class="pin" cx="360" cy="63.330" r="5">
+</circle>
+    <text x="360" y="39.330">C</text>
+</g>
+  <g transform="translate(720 0)">
+<circle class="compass teal" cx="258" cy="240" r="204" pathLength="1">
+</circle>
+<circle class="compass clay" cx="462" cy="240" r="204" pathLength="1">
+</circle>
+<polygon points="258,240 462,240 360,416.669" pathLength="1" class="complete">
+</polygon>
+<path class="base" d="M258,240 L462,240">
+</path>
+<path class="tick" transform="translate(360 240) rotate(0)" d="M0 -7 V7">
+</path>
+<path class="tick" transform="translate(411 328.334) rotate(119.999)" d="M0 -7 V7">
+</path>
+<path class="tick" transform="translate(309 328.334) rotate(-119.999)" d="M0 -7 V7">
+</path>
+<circle class="pin" cx="258" cy="240" r="5">
+</circle>
+    <text x="242" y="214">A</text>
+<circle class="pin" cx="462" cy="240" r="5">
+</circle>
+    <text x="478" y="214">B</text>
+<circle class="pin" cx="360" cy="416.669" r="5">
+</circle>
+    <text x="360" y="440.669">C</text>
+</g>
+</svg>
