@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Euclid’s Elements · I.1</title>
+  <link rel="stylesheet" href="notebook.css">
+  <script type="module">
+    import { mount } from "./ui/notebook.mjs";
+    mount(document);
+  </script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 56 40" width="56" height="40" fill="none" aria-hidden="true">
+      <circle cx="19" cy="20" r="17" stroke="#136b65"/>
+      <circle cx="36" cy="20" r="17" stroke="#b65c36"/>
+      <path d="M19 20 L27.5 5.28 L36 20Z" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <span>Euclid’s <i>Elements</i></span>
+    <small>Book I &nbsp; / &nbsp; Plane geometry</small>
+  </header>
+  <main>
+    <nav aria-label="Proof dependencies">
+      <small>Proof map</small>
+      <button id="restart" title="Return to the first step">
+        <b>I.1</b> Equilateral triangle
+      </button>
+      <p>Uses these foundations</p>
+      <div id="reasons"></div>
+      <p class="key">Choose a foundation to see where it first enters the proof.</p>
+      <fieldset>
+        <legend>Remove a postulate</legend>
+        <div id="postulates"></div>
+        <p id="impact" role="status"></p>
+      </fieldset>
+    </nav>
+    <article>
+      <small>Proposition I.1</small>
+      <h1>Construct an equilateral triangle</h1>
+      <div class="paper">
+        <svg id="construction" viewBox="0 0 720 480" role="img"
+             aria-label="Construction of ABC on the given segment AB" aria-describedby="explanation"></svg>
+        <button id="flip" aria-pressed="false">↕ &nbsp; Flip C</button>
+      </div>
+      <section aria-live="polite" aria-atomic="true">
+        <small id="position"></small>
+        <h2 id="caption"></h2>
+        <p id="explanation"></p>
+      </section>
+      <footer>
+        <button id="back">← Back</button>
+        <progress id="progress" aria-label="Proof progress"></progress>
+        <button id="next"></button>
+      </footer>
+      <noscript>Enable JavaScript to run the construction.</noscript>
+    </article>
+  </main>
+</body>
+</html>

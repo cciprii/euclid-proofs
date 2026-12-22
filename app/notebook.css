@@ -1,0 +1,76 @@
+:root {
+  --ink: #1d3534;
+  --teal: #11665e;
+  --muted: #536864;
+  --rule: #d3dbd3;
+  --clay: #b2542e;
+  color: var(--ink);
+  background: #f9f8f3;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 1280px; padding: 0 clamp(16px, 4vw, 56px) 32px }
+header, footer { display: flex; align-items: center; gap: 16px }
+header { padding: 20px 0; border-bottom: 1px solid var(--rule); font: 28px Georgia, serif }
+header small { margin-left: auto }
+small { font: 700 12px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .13em; color: var(--teal) }
+main { display: grid; grid-template-columns: 262px 1fr; gap: clamp(24px, 5vw, 76px); padding-top: 32px }
+nav { border-right: 1px solid var(--rule); padding-right: 24px }
+nav p { color: var(--muted); font-size: 14px; margin: 18px 0 8px 12px }
+button {
+  background: transparent; padding: 10px 16px; border: 1px solid #acbcb6;
+  color: inherit; border-radius: 6px; cursor: pointer; font: 600 15px/1.4 system-ui, sans-serif;
+}
+button:hover:enabled { background: #e4eee7 }
+button:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px }
+button:disabled { opacity: .46; cursor: default }
+nav button { width: 100%; text-align: left; border: 0; font-size: 14px; padding: 12px 8px }
+#restart, #next { background: var(--teal); color: white }
+#restart { margin-top: 16px }
+#next { min-width: 136px }
+#restart:hover, #next:hover { background: #0a4b45 }
+nav b { display: inline-block; font: 700 13px monospace; width: 42px; text-align: center }
+#reasons { margin-left: 20px; padding-left: 16px; border-left: 1px solid #9aafa7 }
+#reasons button { position: relative; margin: 3px 0; font-weight: 500 }
+#reasons button::before { content: "→"; color: var(--muted); position: absolute; left: -17px }
+#reasons button.active { color: #93411e; background: #f6e8d9 }
+.key { line-height: 1.65; margin-top: 24px }
+fieldset { margin: 24px 0 0; padding: 12px 0; border: 0; border-top: 1px solid var(--rule) }
+legend { padding: 0 10px 0 0; font-weight: 650 }
+#postulates { display: flex; gap: 8px }
+#postulates button { text-align: center; border: 1px solid #acbcb6 }
+#postulates button[aria-pressed=true] { background: #93411e; color: white }
+#impact { margin: 10px 0 0 }
+#reasons button.removed { text-decoration: line-through; color: #93411e }
+#caption[data-blocked=true] { color: #93411e }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance }
+h1 { margin: 6px 0 20px; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -.025em }
+.paper {
+  position: relative; border: 1px solid var(--rule); border-radius: 8px;
+  background: radial-gradient(#dce2d9 .8px, transparent 1px) center / 20px 20px, #fffef9;
+}
+#construction { display: block; width: 100%; height: clamp(280px, 46vh, 500px) }
+#flip { position: absolute; bottom: 12px; right: 12px; font-size: 14px; background: #fffef9 }
+#flip[aria-pressed=true] { color: var(--teal); background: #dfefe9 }
+.compass { fill: none; stroke-width: 2 }
+.teal { stroke: var(--teal) }
+.clay { stroke: var(--clay) }
+polygon, .base, .tick { stroke: var(--ink); stroke-width: 3; fill: none; stroke-linejoin: round }
+.complete { fill: #b5dccc; fill-opacity: .55 }
+.pin { fill: var(--ink); stroke: white; stroke-width: 1.5 }
+text { font: italic 25px Georgia, serif; text-anchor: middle; dominant-baseline: central; fill: var(--ink) }
+@media (prefers-reduced-motion: no-preference) {
+  .draw { stroke-dasharray: 1; animation: sweep .75s ease-out }
+  @keyframes sweep { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+}
+section { margin: 20px 0; min-height: 118px }
+h2 { font-size: 28px; margin: 4px 0 8px }
+section p { margin: 0; max-width: 74ch; color: #334e4a }
+progress { flex: 1; width: 0; height: 7px; accent-color: var(--teal) }
+@media (max-width: 780px) {
+  header small, .key { display: none }
+  main { grid-template-columns: 1fr; padding-top: 22px }
+  nav { grid-row: 2; border: 0; padding: 18px 0 0; border-top: 1px solid var(--rule) }
+  #construction { height: auto; margin-bottom: 52px }
+  footer { gap: 10px }
+}
