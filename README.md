@@ -1,8 +1,9 @@
 # Euclid’s Elements · Proof notebook
 
 Follow a construction one step at a time and see which earlier ideas justify it.
-This first version covers **Book I, Proposition 1**. It starts with a given segment
-AB and constructs an equilateral triangle on it. Try moving C to the other
+The notebook animates **Book I, Proposition 1** and records the dependencies of
+I.1 through I.3. The first construction starts with a given segment AB and
+builds an equilateral triangle on it. Try moving C to the other
 intersection and checking which parts of the argument change.
 
 ## Run locally
@@ -45,9 +46,9 @@ The check runs unit and integration tests, prints per-module results, writes
 Every function, including test helpers and event handlers, uses a named
 declaration with a JSDoc comment directly above it. The check rejects missing
 comments on these declarations. It also fails if line, branch or function
-coverage falls below 99% across the
-application modules in `app/`. Tests check malformed inputs, geometric
-invariants, the order of the proof and interactions using a small DOM substitute.
+coverage falls below 99% across the application modules in `app/`. Tests check
+malformed inputs, geometric invariants, graph structure, the order of the proof
+and interactions using a small DOM substitute.
 Coverage excludes static markup, styles and development scripts. Browser layout
 and animation timing need a separate visual check.
 
@@ -63,6 +64,23 @@ and animation timing need a separate visual check.
 3. [Interface](app/ui/notebook.mjs) projects the geometry into the diagram and
    keeps the proof map, caption and navigation synchronized.
 
+## Reading the dependency graph
+
+The [Book I catalogue](app/proofs/book-one.mjs) uses stable IDs for postulates
+(`P`), definitions (`D`), common notions (`CN`) and propositions (`I.`). A proof's
+`requires` array lists its direct citations. Follow **I.3 → I.2 → I.1** to see
+why I.3 relies indirectly on I.1. A given segment belongs to a particular
+construction, so it stays separate from the shared foundations.
+
+The [graph builder](app/proofs/graph.mjs) rejects malformed entries, duplicate
+IDs, repeated edges, unknown prerequisites and cycles. It orders the nodes
+with prerequisites first. `bookOne.get("I.3")` looks up a single record.
+`bookOne.dependents("I.1")` returns the later proofs that need I.1 directly
+or indirectly, counting each proof once.
+
 The text and drawings are original explanations of the construction. The
 mathematical reference is [Euclid, Elements I.1, edited by David E. Joyce](https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI1.html).
-The notebook calls out the assumption that the circles intersect.
+The notebook calls out the assumption that the circles intersect. Direct
+citations for [I.2](https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI2.html)
+and [I.3](https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI3.html)
+follow the marginal references in the same edition.

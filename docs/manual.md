@@ -21,7 +21,10 @@
 ## Follow a dependency
 
 The proof map sits beside the drawing on wide screens and below it on narrow
-screens. Each arrow leads from the proposition to a foundation it uses. Select
+screens. **Given · Segment AB** identifies the starting object. You can still
+see AB when P1 is removed because it was supplied with the problem.
+
+Each arrow leads from the proposition to a foundation it uses. Select
 a foundation to jump to its first use. The highlighted entries show all the
 foundations used at that step.
 
@@ -32,6 +35,10 @@ foundations used at that step.
 | D15 | Definition 15 says the radii of a circle are equal. | 5 |
 | CN1 | Common Notion 1 says two lengths equal to the same length are equal. | 6 |
 | D20 | Definition 20 names the triangle with three equal sides. | 6 |
+
+The map also names later results that rely on the current proposition.
+I.2 uses I.1 directly. I.3 relies on it through I.2. Both appear as references.
+Only I.1 has playback controls in this version.
 
 Select **I.1** to reset the construction and restore the original choice of C.
 **Start proof** replays it with the current choice. Use **Tab** to move between
