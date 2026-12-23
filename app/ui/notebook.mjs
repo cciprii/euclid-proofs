@@ -1,4 +1,4 @@
-import { frame, lastStep, reasons } from "../proofs/triangle.mjs";
+import { frame, lastStep, laterProofs, proposition, reasons } from "../proofs/triangle.mjs";
 
 /** Convert a Cartesian point to a coordinate pair in the 720 by 480 drawing. */
 function project({ x, y }) {
@@ -96,11 +96,14 @@ export function mount(root) {
     }
 
     const link = root.createElement("button");
-    link.innerHTML = `<b>${reason.id}</b> ${reason.name}`;
+    const code = root.createElement("b");
+    code.textContent = reason.id;
+    link.append(code);
+    link.append(" " + reason.name);
     link.onclick = visit;
     get("reasons").append(link);
     links.set(reason, link);
-    if (reason.missing) {
+    if (reason.kind === "postulate") {
       const toggle = root.createElement("button");
       toggle.onclick = togglePostulate;
       get("postulates").append(toggle);
@@ -128,6 +131,9 @@ export function mount(root) {
     show(0, false, "");
   }
 
+  get("proof-id").textContent = proposition.id;
+  get("proof-name").textContent = proposition.name;
+  get("later-proofs").textContent = `Later proofs that rely on ${proposition.id} include ${laterProofs.join(", ")}.`;
   for (const reason of reasons) addFoundation(reason);
   get("progress").max = lastStep + 1;
   get("back").onclick = back;

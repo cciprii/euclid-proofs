@@ -135,3 +135,18 @@ function experimentWithPostulates() {
   assert.equal(ui.progress.value, 1);
 }
 test("remove, switch and restore postulates while exploring I.1", experimentWithPostulates);
+
+/** Verify that the sidebar renders catalogue IDs, direct prerequisites and indirect uses. */
+function checkProofMap() {
+  const ui = notebook();
+  assert.equal(ui["proof-id"].textContent, "I.1");
+  assert.equal(ui["proof-name"].textContent, "Equilateral triangle");
+  assert.match(ui["later-proofs"].textContent, /I\.2, I\.3/);
+  const ids = [];
+  for (const link of ui.reasons.children) ids.push(link.children[0].textContent);
+  assert.deepEqual(ids, ["P3", "P1", "D15", "CN1", "D20"]);
+  ui.postulates.children[1].onclick();
+  assert.match(ui.explanation.textContent, /AB is given/);
+  assert.match(ui.construction.innerHTML, /class="base"/);
+}
+test("the proof map separates the given segment from removable postulates", checkProofMap);

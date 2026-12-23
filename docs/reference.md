@@ -21,9 +21,52 @@ Find both possible tips of an equilateral triangle on the directed segment AB.
 - **throws** {TypeError} An input or computed coordinate is invalid.
 - **throws** {RangeError} The segment length is too small or overflows.
 
+## app/proofs/book-one.mjs
+
+## app/proofs/graph.mjs
+
+[`readNode(entry)`](../app/proofs/graph.mjs#L15)
+
+Validate a Book I entry and copy the data so its author cannot change the graph.
+- **param** {object} entry A stable ID, display name and ordered list of prerequisite IDs.
+- **returns** {object} Immutable node with its kind derived from the ID prefix.
+- **throws** {TypeError} The entry has a malformed field.
+- **throws** {RangeError} A foundation has prerequisites or an edge is repeated.
+
+[`orderNodes(nodes)`](../app/proofs/graph.mjs#L38)
+
+Order nodes from foundations to proofs by counting unsatisfied prerequisites.
+- **param** {Map} nodes Unique nodes indexed by ID, in catalogue order.
+- **returns** {Array} Frozen list with each prerequisite before every proof that uses it.
+- **throws** {TypeError} A prerequisite ID is not a string.
+- **throws** {RangeError} An edge points outside the catalogue or a cycle prevents ordering.
+
+[`createGraph(entries)`](../app/proofs/graph.mjs#L74)
+
+Build a directed graph whose edges point from proofs to their prerequisites.
+- **param** {Array} entries Nonempty list of Book I records in any order.
+- **returns** {object} Read-only nodes in prerequisite order, ID lookup and dependent lookup.
+- **throws** {TypeError} The catalogue or one of its records is malformed.
+- **throws** {RangeError} IDs or edges repeat, a reference is missing or a cycle exists.
+
+[`get(id)`](../app/proofs/graph.mjs#L85)
+
+Return the immutable node with this ID, throwing RangeError for an unknown ID.
+
+[`dependents(id)`](../app/proofs/graph.mjs#L96)
+
+Find every proof that directly or indirectly needs a given node, once each.
+- **param** {string} id A known proof or foundation ID.
+- **returns** {Array} Dependent IDs in prerequisite order, excluding the starting node.
+- **throws** {RangeError} The starting node is unknown.
+
 ## app/proofs/triangle.mjs
 
-[`frame(step, flipped, removed = "")`](../app/proofs/triangle.mjs#L38)
+[`describeUse(id)`](../app/proofs/triangle.mjs#L32)
+
+Attach the local steps of I.1 to a direct prerequisite from the checked catalogue.
+
+[`frame(step, flipped, removed = "")`](../app/proofs/triangle.mjs#L54)
 
 Describe one frame of I.1, with a zero-based step and a choice of intersection.
 With P1 or P3 removed, show the last justified drawing for every blocked step.
@@ -82,21 +125,57 @@ Jump to this foundation's earliest use without changing the experiment.
 
 Remove this postulate at its first use, or restore it in the current frame.
 
-[`back()`](../app/ui/notebook.mjs#L112)
+[`back()`](../app/ui/notebook.mjs#L115)
 
 Move one step toward the given segment, stopping at the first frame.
 
-[`next()`](../app/ui/notebook.mjs#L117)
+[`next()`](../app/ui/notebook.mjs#L120)
 
 Advance the proof or replay it after the final frame.
 
-[`flip()`](../app/ui/notebook.mjs#L122)
+[`flip()`](../app/ui/notebook.mjs#L125)
 
 Exchange the two possible intersections without changing the step.
 
-[`restart()`](../app/ui/notebook.mjs#L127)
+[`restart()`](../app/ui/notebook.mjs#L130)
 
 Return to the given segment with both postulates and the upper crossing.
+
+## tests/book-one.test.mjs
+
+[`checkCitations()`](../tests/book-one.test.mjs#L6)
+
+Check each category and the direct citations of the first three propositions.
+
+[`checkDependents()`](../tests/book-one.test.mjs#L18)
+
+Follow indirect uses without counting the same proof more than once.
+
+## tests/graph.test.mjs
+
+[`entry(id, requires = [])`](../tests/graph.test.mjs#L6)
+
+Make a fresh catalogue record for a dependency test.
+
+[`orderSharedProofs()`](../tests/graph.test.mjs#L11)
+
+Verify that a shared prerequisite occurs once and precedes both of its users.
+
+[`isolateData()`](../tests/graph.test.mjs#L30)
+
+Editing the supplied catalogue or a returned result must leave the graph intact.
+
+[`rejectBadData()`](../tests/graph.test.mjs#L47)
+
+Reject incomplete records, misspelled or ambiguous IDs and malformed lookups.
+
+[`rejectBadEdges()`](../tests/graph.test.mjs#L62)
+
+Reject repeated IDs, invalid foundation edges, missing nodes and repeated edges.
+
+[`rejectCycles()`](../tests/graph.test.mjs#L74)
+
+Detect self-reference and longer cycles even when an independent proof is valid.
 
 ## tests/notebook.test.mjs
 
@@ -136,6 +215,10 @@ Selecting a foundation navigates to its first use and highlights it.
 
 Check navigation, restoration and reset while a postulate is missing.
 
+[`checkProofMap()`](../tests/notebook.test.mjs#L140)
+
+Verify that the sidebar renders catalogue IDs, direct prerequisites and indirect uses.
+
 ## tests/plane.test.mjs
 
 [`validatePoints()`](../tests/plane.test.mjs#L6)
@@ -172,11 +255,11 @@ Reject invalid step indices and intersection choices.
 
 Each foundation has a unique ID and a valid first use.
 
-[`verifyRemoval()`](../tests/triangle.test.mjs#L56)
+[`verifyRemoval()`](../tests/triangle.test.mjs#L58)
 
 Verify every frame on both sides of AB with each postulate removed.
 
-[`rejectInvalidRemoval()`](../tests/triangle.test.mjs#L76)
+[`rejectInvalidRemoval()`](../tests/triangle.test.mjs#L78)
 
 Reject definitions, common notions and unknown or malformed postulate IDs.
 

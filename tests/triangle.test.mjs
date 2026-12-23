@@ -45,6 +45,8 @@ function checkFoundations() {
     assert.ok(!ids.has(reason.id));
     ids.add(reason.id);
     assert.ok(reason.steps.length > 0);
+    assert.equal(Boolean(reason.missing), reason.kind === "postulate");
+    assert.ok(Object.isFrozen(reason.steps));
     for (const step of reason.steps) {
       assert.ok(frame(step, false).foundations.includes(reason));
     }
