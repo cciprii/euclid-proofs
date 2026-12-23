@@ -1,7 +1,11 @@
 import { equilateralTips, point } from "../math/plane.mjs";
+import { bookOne } from "./book-one.mjs";
+
+export const proposition = bookOne.get("I.1");
+export const laterProofs = Object.freeze(bookOne.dependents(proposition.id));
 
 const steps = [
-  ["Begin with a segment", "Take any two distinct points A and B. The segment AB gives the length of every side we want to construct."],
+  ["Begin with a segment", "Segment AB is given at the start. Its length determines all three sides of the triangle."],
   ["Draw a circle about A", "Set the compass opening to AB. Keep the needle at A and sweep a circle through B."],
   ["Draw a circle about B", "Keep the same opening. Move the needle to B and sweep a second circle through A."],
   ["Choose an intersection", "Call either crossing C. Euclid assumes the circles meet. In the plane, the two crossings lie on opposite sides of AB."],
@@ -9,16 +13,28 @@ const steps = [
   ["Three equal sides", "AC and BC both equal AB, so they also equal each other. The three sides are equal, which makes ABC equilateral."],
 ];
 
-// Each principle lists the zero-based steps it justifies, in order of use.
-export const reasons = [
-  { id: "P3", name: "Draw a circle", steps: [1, 2],
-    missing: "Without P3 we cannot draw the two circles, so this construction cannot locate C." },
-  { id: "P1", name: "Join two points", steps: [4],
-    missing: "Without P1 we can still locate C, but we cannot draw AC and BC to complete the triangle." },
-  { id: "D15", name: "Equal radii", steps: [4] },
-  { id: "CN1", name: "Equality", steps: [5] },
-  { id: "D20", name: "Equilateral triangle", steps: [5] },
-];
+// These instructions belong to this construction. Names and kinds come from the catalogue.
+const uses = {
+  P3: {
+    steps: [1, 2],
+    missing: "Without P3 we cannot draw the two circles, so this construction cannot locate C.",
+  },
+  P1: {
+    steps: [4],
+    missing: "AB is given. Without P1 we can still locate C, but we cannot draw AC and BC.",
+  },
+  D15: { steps: [4] },
+  CN1: { steps: [5] },
+  D20: { steps: [5] },
+};
+
+/** Attach the local steps of I.1 to a direct prerequisite from the checked catalogue. */
+function describeUse(id) {
+  const { steps, missing } = uses[id];
+  return Object.freeze({ ...bookOne.get(id), steps: Object.freeze(steps), missing });
+}
+
+export const reasons = Object.freeze(proposition.requires.map(describeUse));
 
 const a = point(-1, 0);
 const b = point(1, 0);
@@ -46,7 +62,7 @@ export function frame(step, flipped, removed = "") {
   let omitted;
   for (const reason of reasons) {
     if (reason.steps.includes(step)) foundations.push(reason);
-    if (reason.id === removed && reason.missing) omitted = reason;
+    if (reason.id === removed && reason.kind === "postulate") omitted = reason;
   }
   if (removed !== "" && !omitted) throw new RangeError("Choose P1 or P3.");
 
