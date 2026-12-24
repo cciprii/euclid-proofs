@@ -1,8 +1,37 @@
 # Using the proof notebook
 
+## Explore the proof map
+
+1. [Start the app](../README.md#run-locally). The map opens with **I.1**
+   selected. The right pane shows the completed triangle. On smaller screens,
+   use **Go to selected entry** and **Back to proof map** to move between panes.
+2. Select **I.3**. The darker arrows show all direct connections to that
+   selection. Follow each arrowhead toward the prerequisite.
+3. In the detail pane, choose **I.2** under **Requires**, then follow **I.1**.
+   The first two entries have reading notes. I.1 has an interactive proof.
+4. Choose **P2**. Its detail pane explains the postulate. Under **Used directly
+   by** you will see I.2. I.3 needs P2 indirectly, so it does not appear here.
+5. Select **Return to I.1** to resume the same step, crossing and postulate
+   experiment. Select **Reset I.1** to start with the original choices.
+
+![Map diagram with I.1 selected and its connections highlighted](proof-map.svg)
+
+The green P entries are postulates, purple D entries are definitions, orange
+CN entries are common notions and blue I entries are propositions. The map
+currently covers I.1 through I.3 and their shared foundations.
+
+## Move around the map
+
+- Use **+** or **−** to change the scale in 25 percentage point increments
+  between 100% and 250%. At a larger scale, drag the background to pan.
+- Use **Tab** to focus the map or any of its buttons. Press **Enter** or
+  **Space** on a button to open the corresponding entry.
+- With focus inside the map, press **+** or **−** to zoom and the **arrow
+  keys** to pan. **Fit** or **0** restores the whole graph.
+
 ## Walk through I.1
 
-1. [Start the app](../README.md#run-locally). The preview shows the completed
+1. Select **I.1** on the map. The initial preview shows the completed
    triangle. The short mark on each edge means that the three lengths agree.
 2. Select **Start proof**. The first step shows only the given segment AB.
    **Back** is disabled at the beginning.
@@ -18,15 +47,14 @@
 
 ![Two choices of C on the same base](intersections.svg)
 
-## Follow a dependency
+## Locate a foundation in the proof
 
-The proof map sits beside the drawing on wide screens and below it on narrow
-screens. **Given · Segment AB** identifies the starting object. You can still
-see AB when P1 is removed because it was supplied with the problem.
+**Given · Segment AB** identifies the starting object. You can still see AB
+when P1 is removed because it was supplied with the problem.
 
-Each arrow leads from the proposition to a foundation it uses. Select
-a foundation to jump to its first use. The highlighted entries show all the
-foundations used at that step.
+Below the animation, select a button under **Jump to first use** to locate
+the first step that uses a foundation. The highlighted entries show the
+foundations used at the current step.
 
 | Entry | Meaning | First step |
 | --- | --- | --- |
@@ -36,20 +64,16 @@ foundations used at that step.
 | CN1 | Common Notion 1 says two lengths equal to the same length are equal. | 6 |
 | D20 | Definition 20 names the triangle with three equal sides. | 6 |
 
-The map also names later results that rely on the current proposition.
-I.2 uses I.1 directly. I.3 relies on it through I.2. Both appear as references.
-Only I.1 has playback controls in this version.
-
-Select **I.1** to reset the construction and restore the original choice of C.
-**Start proof** replays it with the current choice. Use **Tab** to move between
-controls and **Enter** or **Space** to activate the focused button. The browser's
-reduced-motion preference turns off the drawing animation.
+**Start proof** replays the construction with the current choice of crossing.
+The browser's reduced-motion preference turns off the drawing animation.
 
 ## Remove a postulate
 
 1. Under **Remove a postulate** in the proof map, choose **Remove P3**.
    The notebook jumps to step 2. AB is given, but neither circle can be drawn.
-   Steps 2–6 are marked as blocked when you visit them.
+   Steps 2–6 are marked as blocked when you visit them. All three propositions
+   now carry a **Blocked** label because they rely on P3. You can still read
+   their notes and follow the arrows.
 2. Select **Next step** or jump to **CN1**. The caption changes, while the
    drawing stays at the last justified step. The crossed-out foundation is
    the one you removed.
@@ -58,7 +82,7 @@ reduced-motion preference turns off the drawing animation.
    needs P1 to join C to A and B. Try **Flip C** to check both crossings.
 4. Choose **Restore P1** to compare the same step with both postulates.
    **Back**, **Next step** and **Start proof** keep the experiment active.
-   Selecting **I.1** resets everything.
+   Selecting **Reset I.1** clears the experiment.
 
 The experiment shows where this particular argument needs each postulate.
 It makes no claim that an alternative proof is impossible.
