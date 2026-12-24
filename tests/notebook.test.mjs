@@ -1,39 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { mount } from "../app/ui/notebook.mjs";
-
-/** Record a child in insertion order for the navigation tests. */
-function append(child) {
-  this.children.push(child);
-}
-
-/** Store an attribute or class flag on the test object for later inspection. */
-function setValue(key, value) {
-  this[key] = value;
-}
-
-/** Make a minimal control with the DOM operations used by the notebook. */
-function createElement() {
-  return { children: [], append, setAttribute: setValue, classList: { toggle: setValue } };
-}
-
-/** Mount the real application against controls identified by the page's actual IDs. */
-function notebook() {
-  const html = readFileSync(new URL("../app/index.html", import.meta.url), "utf8");
-  const elements = {};
-  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
-    elements[id] = createElement();
-  }
-
-  /** Retrieve a fixture control, leaving missing page IDs undefined. */
-  function getElementById(id) {
-    return elements[id];
-  }
-
-  mount({ getElementById, createElement });
-  return elements;
-}
+import { notebook } from "./fixture.mjs";
 
 /** Walk all six frames, reverse, flip and reset the actual proof model. */
 function walkProof() {
@@ -139,8 +106,8 @@ test("remove, switch and restore postulates while exploring I.1", experimentWith
 /** Verify that the sidebar renders catalogue IDs, direct prerequisites and indirect uses. */
 function checkProofMap() {
   const ui = notebook();
-  assert.equal(ui["proof-id"].textContent, "I.1");
-  assert.equal(ui["proof-name"].textContent, "Equilateral triangle");
+  assert.equal(ui.category.textContent, "proposition I.1");
+  assert.equal(ui.heading.textContent, "Construct an equilateral triangle");
   assert.match(ui["later-proofs"].textContent, /I\.2, I\.3/);
   const ids = [];
   for (const link of ui.reasons.children) ids.push(link.children[0].textContent);

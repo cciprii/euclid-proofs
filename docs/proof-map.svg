@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="699" viewBox="0 0 480 466" role="img" aria-labelledby="title">
+<title id="title">Book I map with I.1 selected. Arrows point to prerequisites.</title>
+<rect width="480" height="466" rx="8" fill="#f0f3ed"/>
+<defs>
+              <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10Z" fill="#91a49f"></path>
+              </marker>
+              <marker id="strong-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 L10 5 L0 10Z" fill="#11665e"></path>
+              </marker>
+            </defs>
+<path d="M308 69 C260 69 220 156 179 156" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 51 C260 51 220 26 179 26" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 78 C260 78 220 221 179 221" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 96 C260 96 220 351 179 351" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 87 C260 87 220 286 179 286" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 206 C260 206 220 38 179 38" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M388 191 V123" fill="none" stroke="#11665e" stroke-width="2.4" opacity="1" marker-end="url(#strong-tip)"/>
+<path d="M308 215 C260 215 220 103 179 103" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 224 C260 224 220 168 179 168" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 233 C260 233 220 233 179 233" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 260 C260 260 220 428 179 428" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 251 C260 251 220 363 179 363" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M388 346 V278" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 379 C260 379 220 180 179 180" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 388 C260 388 220 245 179 245" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<path d="M308 406 C260 406 220 375 179 375" fill="none" stroke="#91a49f" stroke-width="1.4" opacity="0.68" marker-end="url(#tip)"/>
+<g transform="translate(12 13)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#15675c" fill="#e2f2eb"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#15675c">P1</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Join two points</text>
+</g>
+<g transform="translate(12 78)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#15675c" fill="#e2f2eb"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#15675c">P2</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Extend a segment</text>
+</g>
+<g transform="translate(12 143)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#15675c" fill="#e2f2eb"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#15675c">P3</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Draw a circle</text>
+</g>
+<g transform="translate(12 208)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#654b86" fill="#f0ebf9"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#654b86">D15</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Equal radii</text>
+</g>
+<g transform="translate(12 273)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#654b86" fill="#f0ebf9"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#654b86">D20</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Equilateral triangle</text>
+</g>
+<g transform="translate(12 338)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#904719" fill="#fcedd9"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#904719">CN1</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Equality</text>
+</g>
+<g transform="translate(12 403)" font-family="DejaVu Sans, sans-serif">
+<rect width="164" height="50" rx="7" stroke="#904719" fill="#fcedd9"/>
+<text x="12" y="20" font-weight="bold" font-size="14" fill="#904719">CN3</text>
+<text x="12" y="37" font-size="13" fill="#1d3534">Subtract equals</text>
+</g>
+<g transform="translate(308 36)" font-family="DejaVu Sans, sans-serif">
+<rect x="-3" y="-3" width="166" height="90" rx="9" stroke="#33587c" fill="none" stroke-width="2"/>
+<rect width="160" height="84" rx="7" stroke="#33587c" fill="#244661"/>
+<text x="12" y="26" font-weight="bold" font-size="14" fill="#fff">I.1</text>
+<text x="12" y="43" font-size="13" fill="white">Equilateral triangle</text>
+<text x="12" y="63" font-size="12" fill="#fff">▶ Animated</text>
+</g>
+<g transform="translate(308 191)" font-family="DejaVu Sans, sans-serif">
+<rect width="160" height="84" rx="7" stroke="#33587c" fill="#e7eef9"/>
+<text x="12" y="18" font-weight="bold" font-size="14" fill="#33587c">I.2</text>
+<text x="12" y="35" font-size="13" fill="#1d3534">Copy a segment to</text>
+<text x="12" y="52" font-size="13" fill="#1d3534">a given point</text>
+<text x="12" y="72" font-size="12" fill="#33587c">Reference</text>
+</g>
+<g transform="translate(308 346)" font-family="DejaVu Sans, sans-serif">
+<rect width="160" height="84" rx="7" stroke="#33587c" fill="#e7eef9"/>
+<text x="12" y="18" font-weight="bold" font-size="14" fill="#33587c">I.3</text>
+<text x="12" y="35" font-size="13" fill="#1d3534">Cut off a given</text>
+<text x="12" y="52" font-size="13" fill="#1d3534">length</text>
+<text x="12" y="72" font-size="12" fill="#33587c">Reference</text>
+</g>
+</svg>

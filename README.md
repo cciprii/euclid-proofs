@@ -1,10 +1,11 @@
 # Euclid’s Elements · Proof notebook
 
 Follow a construction one step at a time and see which earlier ideas justify it.
-The notebook animates **Book I, Proposition 1** and records the dependencies of
-I.1 through I.3. The first construction starts with a given segment AB and
-builds an equilateral triangle on it. Try moving C to the other
-intersection and checking which parts of the argument change.
+The interactive map connects the first three propositions of Book I to seven
+foundations. **I.1** opens an animated construction of an equilateral triangle.
+**I.2** and **I.3** open reading notes with links to their prerequisites.
+
+![The ten entries and sixteen arrows in the proof map](docs/proof-map.svg)
 
 ## Run locally
 
@@ -23,7 +24,8 @@ is open. Press **Ctrl+C** there to stop the server. If the port is busy, replace
 8000 with 8001 in both the command and the address. Opening the HTML file
 directly can prevent the browser from loading the modules.
 
-The finished construction appears first. Select **Start proof** to begin with AB.
+Select **I.3** in the map, then follow **Requires** to **I.2** and **I.1**.
+Select **Start proof** to begin with the given segment AB.
 Try **Remove P3** or **Remove P1** to see how far the construction can go
 without that postulate. Use the [walkthrough](docs/manual.md) for all controls.
 
@@ -48,7 +50,8 @@ declaration with a JSDoc comment directly above it. The check rejects missing
 comments on these declarations. It also fails if line, branch or function
 coverage falls below 99% across the application modules in `app/`. Tests check
 malformed inputs, geometric invariants, graph structure, the order of the proof
-and interactions using a small DOM substitute.
+and interactions using a small DOM substitute. The map tests exercise all ten
+selections, reference links, removal effects, zoom, keyboard controls and dragging.
 Coverage excludes static markup, styles and development scripts. Browser layout
 and animation timing need a separate visual check.
 
@@ -62,9 +65,17 @@ and animation timing need a separate visual check.
    equality with a shared length. The coordinate calculation positions the
    drawing independently of that argument.
 3. [Interface](app/ui/notebook.mjs) projects the geometry into the diagram and
-   keeps the proof map, caption and navigation synchronized.
+   keeps the [map](app/ui/map.mjs), [detail pane](app/ui/details.mjs) and
+   navigation synchronized. The [viewport](app/ui/viewport.mjs) handles zoom
+   and panning independently of proof playback.
 
 ## Reading the dependency graph
+
+The master view uses a button for each entry and a directed SVG arrow for
+each citation. Select a node to highlight its incoming and outgoing arrows.
+Use **+** and **−** to zoom, drag the background to pan, and press **Fit** to
+reset. Keyboard controls and the postulate experiment are described in the
+[manual](docs/manual.md).
 
 The [Book I catalogue](app/proofs/book-one.mjs) uses stable IDs for postulates
 (`P`), definitions (`D`), common notions (`CN`) and propositions (`I.`). A proof's
