@@ -1,3 +1,5 @@
+import { mountMap } from "./map.mjs";
+import { showDetails } from "./details.mjs";
 import { frame, lastStep, laterProofs, proposition, reasons } from "../proofs/triangle.mjs";
 
 /** Convert a Cartesian point to a coordinate pair in the 720 by 480 drawing. */
@@ -55,9 +57,22 @@ export function mount(root) {
     return root.getElementById(id);
   }
 
+  /** Open a map entry without resetting the saved I.1 frame or postulate choice. */
+  function select(id) {
+    showDetails(root, id, select);
+    highlight(id, current.removed);
+  }
+
+  /** Resume the animated proof from a reference and focus its heading. */
+  function resume() {
+    select(proposition.id);
+    get("heading").focus();
+  }
+
   /** Render a step and retain the current experiment unless explicitly changed. */
   function show(step, flipped, removed = current.removed) {
     current = frame(step, flipped, removed);
+    select(proposition.id);
     get("construction").innerHTML = diagram(current);
     get("caption").textContent = current.title;
     get("caption").setAttribute("data-blocked", String(current.blocked));
@@ -131,8 +146,8 @@ export function mount(root) {
     show(0, false, "");
   }
 
-  get("proof-id").textContent = proposition.id;
-  get("proof-name").textContent = proposition.name;
+  const highlight = mountMap(root, select);
+  get("resume").onclick = resume;
   get("later-proofs").textContent = `Later proofs that rely on ${proposition.id} include ${laterProofs.join(", ")}.`;
   for (const reason of reasons) addFoundation(reason);
   get("progress").max = lastStep + 1;

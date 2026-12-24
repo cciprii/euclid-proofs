@@ -22,39 +22,80 @@
   </header>
   <main>
     <nav aria-label="Proof dependencies">
-      <small>Proof map</small>
-      <button id="restart" title="Return to the first step">
-        <b id="proof-id"></b> <span id="proof-name"></span>
-      </button>
-      <p><strong>Given</strong> · Segment AB</p>
-      <p>Uses these foundations</p>
-      <div id="reasons"></div>
-      <p class="key">Choose a foundation to see where it first enters the proof.</p>
-      <p id="later-proofs"></p>
+      <div class="map-heading">
+        <h2>Proof map</h2>
+        <div class="toolbar" role="group" aria-label="Map zoom">
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+          <output id="scale" aria-label="Map scale">100%</output>
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="fit" title="Show the entire map">Fit</button>
+        </div>
+      </div>
+      <p class="hint" id="directions">Arrows point to prerequisites. Zoom in and drag or use the arrow keys to pan.</p>
+      <div id="map-window" tabindex="0" role="group" aria-label="Book I dependency graph" aria-describedby="directions">
+        <div id="map-world">
+          <svg viewBox="0 0 480 466" aria-hidden="true">
+            <defs>
+              <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10Z" fill="#91a49f"/>
+              </marker>
+              <marker id="strong-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 L10 5 L0 10Z" fill="#11665e"/>
+              </marker>
+            </defs>
+            <g id="edges"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="postulate">Postulate</span><span class="definition">Definition</span>
+        <span class="common-notion">Common notion</span><span class="proposition">Proposition</span>
+      </div>
+      <a class="jump" href="#heading">Go to selected entry ↓</a>
       <fieldset>
-        <legend>Remove a postulate</legend>
+        <legend>Remove a postulate from I.1</legend>
         <div id="postulates"></div>
         <p id="impact" role="status"></p>
       </fieldset>
     </nav>
-    <article>
-      <small>Proposition I.1</small>
-      <h1>Construct an equilateral triangle</h1>
-      <div class="paper">
-        <svg id="construction" viewBox="0 0 720 480" role="img"
-             aria-label="Construction of ABC on the given segment AB" aria-describedby="explanation"></svg>
-        <button id="flip" aria-pressed="false">↕ &nbsp; Flip C</button>
+    <article aria-labelledby="heading">
+      <a class="jump" href="#map-window">↑ Back to proof map</a>
+      <div aria-live="polite">
+        <small id="category"></small>
+        <h1 id="heading" tabindex="-1"></h1>
       </div>
-      <section aria-live="polite" aria-atomic="true">
-        <small id="position"></small>
-        <h2 id="caption"></h2>
-        <p id="explanation"></p>
-      </section>
-      <footer>
-        <button id="back">← Back</button>
-        <progress id="progress" aria-label="Proof progress"></progress>
-        <button id="next"></button>
-      </footer>
+      <div id="reference" hidden>
+        <p id="note"></p>
+        <p id="availability"></p>
+        <div id="connections"></div>
+        <button id="resume">Return to I.1</button>
+      </div>
+      <div id="player">
+        <div class="player-heading">
+          <span><strong>Given</strong> · Segment AB</span>
+          <button id="restart">↻ Reset I.1</button>
+        </div>
+        <div class="paper">
+          <svg id="construction" viewBox="0 0 720 480" role="img"
+               aria-label="Construction of ABC on the given segment AB" aria-describedby="explanation"></svg>
+          <button id="flip" aria-pressed="false">↕ &nbsp; Flip C</button>
+        </div>
+        <section aria-live="polite" aria-atomic="true">
+          <small id="position"></small>
+          <h2 id="caption"></h2>
+          <p id="explanation"></p>
+        </section>
+        <footer>
+          <button id="back">← Back</button>
+          <progress id="progress" aria-label="Proof progress"></progress>
+          <button id="next"></button>
+        </footer>
+        <div class="citations">
+          <small>Jump to first use</small>
+          <div id="reasons"></div>
+          <p class="hint" id="later-proofs"></p>
+        </div>
+      </div>
       <noscript>Enable JavaScript to run the construction.</noscript>
     </article>
   </main>
