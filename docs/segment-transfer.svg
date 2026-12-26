@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+<title>Euclid I.2 · The copied length</title>
+<style>.compass { fill: none; stroke-width: 2 }
+.teal { stroke: #11665e }
+.clay { stroke: #b2542e }
+polygon, .base, .tick { stroke: #1d3534; stroke-width: 3; fill: none; stroke-linejoin: round }
+.complete { fill: #b5dccc; fill-opacity: .55 }
+.pin { fill: #1d3534; stroke: white; stroke-width: 1.5 }
+text { font: italic 25px Georgia, serif; text-anchor: middle; dominant-baseline: central; fill: #1d3534 }
+.extension, .original, .copy, .radius { fill: none; stroke-linecap: round }
+.extension { stroke: #536864; stroke-width: 2 }
+.original { stroke: #11665e; stroke-width: 5 }
+.copy { stroke: #b2542e; stroke-width: 5 }
+.radius { stroke: #1d3534; stroke-width: 3 }
+</style>
+<rect width="720" height="480" fill="#fffef9"/>
+<circle class="compass teal" cx="462" cy="240" r="161.0469" pathLength="1">
+</circle>
+<path class="compass clay" pathLength="1" d="M652.0375 282.3590 A365.0469 365.0469 0 0 1 67.9624 282.3590">
+</path>
+<path class="base" pathLength="1" d="M258,240 L462,240">
+</path>
+<path class="base" pathLength="1" d="M360,63.3308 L258,240">
+</path>
+<path class="base" pathLength="1" d="M360,63.3308 L462,240">
+</path>
+<path class="extension" pathLength="1" d="M258,240 L160.4765,408.9156">
+</path>
+<path class="extension" pathLength="1" d="M462,240 L559.5234,408.9156">
+</path>
+<path class="original" pathLength="1" d="M462,240 L612.96,183.9">
+</path>
+<path class="radius" pathLength="1" d="M462,240 L542.5234,379.4707">
+</path>
+<path class="copy" pathLength="1" d="M258,240 L177.4765,379.4707">
+</path>
+<path class="tick" transform="translate(217.7382 309.7353) rotate(120.0000)" d="M0 -7 V7">
+</path>
+<path class="tick" transform="translate(537.48 211.95) rotate(-20.3861)" d="M0 -7 V7">
+</path>
+<circle class="pin" cx="258" cy="240" r="5">
+</circle>
+    <text x="236" y="228">A</text>
+<circle class="pin" cx="462" cy="240" r="5">
+</circle>
+    <text x="448" y="266">B</text>
+<circle class="pin" cx="612.96" cy="183.9" r="5">
+</circle>
+    <text x="641.96" y="215.9">C</text>
+<circle class="pin" cx="360" cy="63.3308" r="5">
+</circle>
+    <text x="360" y="39.3308">D</text>
+<circle class="pin" cx="542.5234" cy="379.4707" r="5">
+</circle>
+    <text x="572.5234" y="394.4707">G</text>
+<circle class="pin" cx="177.4765" cy="379.4707" r="5">
+</circle>
+    <text x="147.4765" y="394.4707">L</text>
+</svg>

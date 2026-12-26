@@ -72,7 +72,7 @@
 <text x="12" y="18" font-weight="bold" font-size="14" fill="#33587c">I.2</text>
 <text x="12" y="35" font-size="13" fill="#1d3534">Copy a segment to</text>
 <text x="12" y="52" font-size="13" fill="#1d3534">a given point</text>
-<text x="12" y="72" font-size="12" fill="#33587c">Reference</text>
+<text x="12" y="72" font-size="12" fill="#33587c">▶ Animated</text>
 </g>
 <g transform="translate(308 346)" font-family="DejaVu Sans, sans-serif">
 <rect width="160" height="84" rx="7" stroke="#33587c" fill="#e7eef9"/>

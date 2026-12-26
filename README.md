@@ -3,7 +3,8 @@
 Follow a construction one step at a time and see which earlier ideas justify it.
 The interactive map connects the first three propositions of Book I to seven
 foundations. **I.1** opens an animated construction of an equilateral triangle.
-**I.2** and **I.3** open reading notes with links to their prerequisites.
+**I.2** copies a segment to a given point in eight steps. **I.3** opens
+reading notes with links to its prerequisites.
 
 ![The ten entries and sixteen arrows in the proof map](docs/proof-map.svg)
 
@@ -24,10 +25,10 @@ is open. Press **Ctrl+C** there to stop the server. If the port is busy, replace
 8000 with 8001 in both the command and the address. Opening the HTML file
 directly can prevent the browser from loading the modules.
 
-Select **I.3** in the map, then follow **Requires** to **I.2** and **I.1**.
-Select **Start proof** to begin with the given segment AB.
-Try **Remove P3** or **Remove P1** to see how far the construction can go
-without that postulate. Use the [walkthrough](docs/manual.md) for all controls.
+Select **I.2** in the map and press **Next step** twice. At the equilateral
+triangle, choose **Review I.1**. Select **Return to I.2** to continue from
+the same step. Try **Remove P2** to see which constructions remain possible
+without extending a segment. Use the [walkthrough](docs/manual.md) for all controls.
 
 ## Verify the work
 
@@ -41,7 +42,7 @@ The script uses Node's built-in test runner. On Linux systems without a
 `node` command it can also use the Node runtime bundled in
 `/usr/share/code/code` if that runtime supports the same test flags.
 No npm packages are required. To run just the geometry tests with Node.js 24,
-use `node --test tests/plane.test.mjs`.
+use `node --test tests/plane.test.mjs tests/constructions.test.mjs`.
 
 The check runs unit and integration tests, prints per-module results, writes
 [LCOV data](reports/coverage.info) and regenerates the [function reference](docs/reference.md).
@@ -59,12 +60,16 @@ and animation timing need a separate visual check.
 
 1. [Geometry](app/math/plane.mjs) validates the endpoints. Rotating the base
    vector by a quarter turn and scaling it by √3/2 gives the displacement
-   from the midpoint to either intersection.
-2. [Proof logic](app/proofs/triangle.mjs) specifies which objects appear and
-   which foundations justify each step. The argument uses equal radii and
-   equality with a shared length. The coordinate calculation positions the
-   drawing independently of that argument.
-3. [Interface](app/ui/notebook.mjs) projects the geometry into the diagram and
+   from the midpoint to either intersection. The [construction helpers](app/math/constructions.mjs)
+   extend a segment by a specified length and compute ray–circle intersections
+   in order of distance from the ray origin.
+2. [Playback](app/proofs/playback.mjs) checks each step and identifies the
+   earliest direct or inherited use of a removed postulate. [I.1](app/proofs/triangle.mjs)
+   supplies the equilateral construction. [I.2](app/proofs/transfer.mjs)
+   locates G and L by intersecting the rays with the compass circles. The
+   equality AL = BC follows by subtracting equal sides from equal radii.
+3. The [notebook](app/ui/notebook.mjs) remembers the step and crossing of each
+   proof until the page reloads. It uses [SVG drawings](app/ui/drawings.mjs) and
    keeps the [map](app/ui/map.mjs), [detail pane](app/ui/details.mjs) and
    navigation synchronized. The [viewport](app/ui/viewport.mjs) handles zoom
    and panning independently of proof playback.
