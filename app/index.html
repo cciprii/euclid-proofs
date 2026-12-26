@@ -53,7 +53,7 @@
       </div>
       <a class="jump" href="#heading">Go to selected entry ↓</a>
       <fieldset>
-        <legend>Remove a postulate from I.1</legend>
+        <legend id="experiment"></legend>
         <div id="postulates"></div>
         <p id="impact" role="status"></p>
       </fieldset>
@@ -72,13 +72,14 @@
       </div>
       <div id="player">
         <div class="player-heading">
-          <span><strong>Given</strong> · Segment AB</span>
-          <button id="restart">↻ Reset I.1</button>
+          <span><strong>Given</strong> · <span id="given"></span></span>
+          <button id="related"></button>
+          <button id="restart"></button>
         </div>
         <div class="paper">
           <svg id="construction" viewBox="0 0 720 480" role="img"
-               aria-label="Construction of ABC on the given segment AB" aria-describedby="explanation"></svg>
-          <button id="flip" aria-pressed="false">↕ &nbsp; Flip C</button>
+               aria-describedby="explanation"></svg>
+          <button id="flip" aria-pressed="false"></button>
         </div>
         <section aria-live="polite" aria-atomic="true">
           <small id="position"></small>

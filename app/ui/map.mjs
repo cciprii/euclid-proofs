@@ -1,5 +1,5 @@
 import { bookOne } from "../proofs/book-one.mjs";
-import { proposition } from "../proofs/triangle.mjs";
+import { players } from "../proofs/players.mjs";
 import { bindViewport } from "./viewport.mjs";
 
 const width = 480;
@@ -88,7 +88,7 @@ export function mountMap(root, select) {
       const node = bookOne.get(id);
       const state = id === removed ? "Removed" : affected.has(id) ? "Blocked" : "";
       const mode = modes.get(id);
-      if (mode) mode.textContent = state || (id === proposition.id ? "▶ Animated" : "Reference");
+      if (mode) mode.textContent = state || (players[id] ? "▶ Animated" : "Reference");
       button.setAttribute("aria-pressed", String(selected === id));
       button.setAttribute("data-state", state);
       button.setAttribute("aria-label", `${node.kind} ${id}, ${node.name} ${state}`.trim());

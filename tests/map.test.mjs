@@ -21,8 +21,9 @@ function checkMap() {
     button.onclick();
     assert.equal(button["aria-pressed"], "true");
     assert.equal(ui.category.textContent, node.kind + " " + node.id);
-    assert.equal(ui.player.hidden, node.id !== "I.1");
-    assert.equal(ui.reference.hidden, node.id === "I.1");
+    const animated = ["I.1", "I.2"].includes(node.id);
+    assert.equal(ui.player.hidden, !animated);
+    assert.equal(ui.reference.hidden, animated);
     let i = 0;
     for (const source of bookOne.ordered) {
       for (const target of source.requires) {
@@ -49,8 +50,8 @@ function followChain() {
   ui.connections.children[1].onclick();
   assert.ok(ui.heading.focused);
   assert.match(ui.heading.textContent, /Copy a segment/);
-  assert.match(ui.connections.children[2].textContent, /^I\.1 /);
-  ui.connections.children[2].onclick();
+  assert.equal(ui.related.textContent, "Review I.1");
+  ui.related.onclick();
   assert.equal(ui.player.hidden, false);
   assert.equal(ui.progress.value, 5);
   assert.equal(ui.construction.innerHTML, previous);
@@ -84,3 +85,89 @@ function showEffects() {
   }
 }
 test("removing either postulate marks all affected propositions until restored", showEffects);
+
+/** Play all of I.2, compare its two solutions and resume after visiting I.1. */
+function playTransfer() {
+  const ui = notebook();
+  const buttons = nodeButtons(ui);
+  buttons.get("I.2").onclick();
+  assert.equal(ui.progress.value, 1);
+  assert.equal(ui.progress.max, 8);
+  assert.match(ui.given.textContent, /Point A and segment BC/);
+  assert.match(ui.construction.innerHTML, /original/);
+  assert.doesNotMatch(ui.construction.innerHTML, /class="base|>D</);
+  ui.next.onclick();
+  assert.match(ui.construction.innerHTML, /base draw/);
+  ui.next.onclick();
+  assert.equal(ui.flip.disabled, false);
+  assert.match(ui.construction.innerHTML, />D</);
+  assert.ok(ui.reasons.children[1].classList.active);
+  ui.next.onclick();
+  assert.match(ui.construction.innerHTML, /extension draw/);
+  ui.next.onclick();
+  assert.match(ui.construction.innerHTML, />G</);
+  assert.doesNotMatch(ui.construction.innerHTML, />L</);
+  ui.next.onclick();
+  assert.match(ui.construction.innerHTML, /clay draw/);
+  assert.match(ui.construction.innerHTML, />L</);
+  const upper = ui.construction.innerHTML;
+  ui.flip.onclick();
+  assert.notEqual(ui.construction.innerHTML, upper);
+  const lower = ui.construction.innerHTML;
+  ui.related.onclick();
+  assert.equal(ui.related.textContent, "Return to I.2");
+  ui.restart.onclick();
+  ui.next.onclick();
+  ui.related.onclick();
+  assert.equal(ui.progress.value, 6);
+  assert.equal(ui.construction.innerHTML, lower);
+  buttons.get("D15").onclick();
+  assert.equal(ui.resume.textContent, "Return to I.2");
+  ui.resume.onclick();
+  assert.equal(ui.progress.value, 6);
+  ui.next.onclick();
+  assert.match(ui.caption.textContent, /Subtract/);
+  ui.next.onclick();
+  assert.match(ui.explanation.textContent, /AL = BC/);
+  assert.equal(ui.construction.innerHTML.match(/class="tick"/g).length, 2);
+  assert.doesNotMatch(ui.construction.innerHTML, /NaN|Infinity/);
+  ui.next.onclick();
+  assert.equal(ui.progress.value, 1);
+  buttons.get("I.1").onclick();
+  assert.equal(ui.progress.value, 2);
+}
+test("I.2 animation and I.1 review retain independent playback positions", playTransfer);
+
+/** Keep the global experiment consistent when changing proofs or visiting a reference. */
+function transferExperiment() {
+  const ui = notebook();
+  const buttons = nodeButtons(ui);
+  ui.related.onclick();
+  const [p1, p2, p3] = ui.postulates.children;
+  p1.onclick();
+  assert.equal(ui.progress.value, 2);
+  assert.doesNotMatch(ui.construction.innerHTML, /class="base/);
+  p3.onclick();
+  assert.equal(ui.progress.value, 3);
+  assert.match(ui.caption.textContent, /Blocked/);
+  assert.doesNotMatch(ui.construction.innerHTML, />D</);
+  ui.reasons.children[3].onclick();
+  assert.equal(ui.progress.value, 5);
+  assert.doesNotMatch(ui.construction.innerHTML, />G</);
+  p2.onclick();
+  assert.equal(ui.progress.value, 4);
+  assert.match(ui.construction.innerHTML, />D</);
+  assert.doesNotMatch(ui.construction.innerHTML, /extension/);
+  ui.related.onclick();
+  assert.equal(buttons.get("I.1")["data-state"], "");
+  assert.equal(buttons.get("I.2")["data-state"], "Blocked");
+  assert.equal(buttons.get("I.3")["data-state"], "Blocked");
+  assert.match(ui.impact.textContent, /I.1 does not use it/);
+  assert.match(ui.construction.innerHTML, /complete/);
+  ui.related.onclick();
+  assert.equal(ui.postulates.children[1].textContent, "Restore P2");
+  ui.postulates.children[1].onclick();
+  assert.match(ui.construction.innerHTML, /extension/);
+  assert.equal(ui.progress.value, 4);
+}
+test("P2 leaves I.1 playable and P3 blocks I.2 at the inherited construction", transferExperiment);

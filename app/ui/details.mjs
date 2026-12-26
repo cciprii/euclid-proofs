@@ -1,6 +1,6 @@
 import { bookOne } from "../proofs/book-one.mjs";
 import { describeEntry } from "../proofs/explorer.mjs";
-import { proposition } from "../proofs/triangle.mjs";
+import { players } from "../proofs/players.mjs";
 
 /**
  * Render one selected catalogue entry, keeping the live construction mounted.
@@ -11,13 +11,13 @@ import { proposition } from "../proofs/triangle.mjs";
  */
 export function showDetails(root, id, select) {
   const { node, note, citedBy } = describeEntry(id);
-  const playable = id === proposition.id;
+  const playable = players[id];
   const heading = root.getElementById("heading");
   root.title = "Euclid’s Elements · " + id;
   root.getElementById("category").textContent = node.kind + " " + id;
-  heading.textContent = playable ? "Construct an equilateral triangle" : node.name;
+  heading.textContent = playable ? playable.heading : node.name;
   root.getElementById("player").hidden = !playable;
-  root.getElementById("reference").hidden = playable;
+  root.getElementById("reference").hidden = Boolean(playable);
   if (playable) return;
 
   root.getElementById("note").textContent = note;

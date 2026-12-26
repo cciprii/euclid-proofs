@@ -2,6 +2,45 @@
 
 Generated from JSDoc comments by `bash scripts/check.sh`.
 
+## app/math/constructions.mjs
+
+[`distance(a, b)`](../app/math/constructions.mjs#L4)
+
+Return the Euclidean distance between finite points, rejecting overflow.
+
+[`direction(a, b)`](../app/math/constructions.mjs#L13)
+
+Compute a unit vector along a segment whose endpoints are distinguishable.
+
+[`checkLength(value)`](../app/math/constructions.mjs#L21)
+
+Require a strictly positive finite length with no implicit numeric conversion.
+
+[`advance(origin, unit, length)`](../app/math/constructions.mjs#L26)
+
+Move a point the given distance along a unit vector. Reject nonfinite results.
+
+[`extendSegment(a, b, extra)`](../app/math/constructions.mjs#L39)
+
+Continue AB beyond B by a given distance, keeping the original direction.
+- **param** {object} a Start of the segment.
+- **param** {object} b Endpoint to extend beyond.
+- **param** {number} extra Positive distance measured from B.
+- **returns** {object} New immutable endpoint.
+- **throws** {RangeError} The direction or extension is degenerate.
+- **throws** {TypeError} Coordinates are invalid or overflow.
+
+[`rayCircle(origin, through, center, radius)`](../app/math/constructions.mjs#L56)
+
+Intersect a closed ray with a circle by projecting its center onto the ray line.
+- **param** {object} origin First point of the ray, included in the result if on the circle.
+- **param** {object} through A second point defining the forward direction.
+- **param** {object} center Center of the circle.
+- **param** {number} radius Positive radius.
+- **returns** {Array} Zero, one or two points, nearest first. Tangency gives one point.
+- **throws** {RangeError} Radius, direction or distance is outside the supported range.
+- **throws** {TypeError} A point has nonfinite coordinates.
+
 ## app/math/plane.mjs
 
 [`point(x, y)`](../app/math/plane.mjs#L8)
@@ -69,13 +108,52 @@ Find every proof that directly or indirectly needs a given node, once each.
 - **returns** {Array} Dependent IDs in prerequisite order, excluding the starting node.
 - **throws** {RangeError} The starting node is unknown.
 
+## app/proofs/playback.mjs
+
+[`sequence(id, steps, uses)`](../app/proofs/playback.mjs#L10)
+
+Pair the direct citations of one proof with its ordered steps and captions.
+- **param** {string} id Catalogue ID of the proof.
+- **param** {Array} steps Pairs of titles and explanatory text.
+- **param** {object} uses First and subsequent uses of each direct prerequisite.
+- **returns** {object} Immutable playback metadata and a function for reading each step.
+
+[`describeUse(key)`](../app/proofs/playback.mjs#L16)
+
+Attach local step indices to a direct prerequisite from the checked catalogue.
+
+[`read(step, flipped, removed)`](../app/proofs/playback.mjs#L32)
+
+Read one step and restrict the drawing to the last justified construction.
+- **param** {number} step Zero-based index of the requested caption.
+- **param** {boolean} flipped Choose the other equilateral vertex.
+- **param** {string} removed A postulate used here, or an empty string.
+- **returns** {object} Playback state, visible step and direct citations.
+- **throws** {RangeError} The index or postulate is invalid for this proof.
+- **throws** {TypeError} The crossing choice is not boolean.
+
+## app/proofs/players.mjs
+
+## app/proofs/transfer.mjs
+
+[`constructTransfer(a, b, c, flipped)`](../app/proofs/transfer.mjs#L42)
+
+Construct AL from point A and segment BC using Euclid I.2.
+- **param** {object} a Start of the copied segment, distinct from B.
+- **param** {object} b First endpoint of the original segment.
+- **param** {object} c Second endpoint of the original segment, distinct from B.
+- **param** {boolean} flipped Choose the opposite equilateral tip D.
+- **returns** {object} Construction points, drawing extensions and both compass radii.
+- **throws** {TypeError} Invalid point or non-boolean choice of D.
+- **throws** {RangeError} A segment is degenerate or outside the supported numeric range.
+
+[`frame(step, flipped, removed = "")`](../app/proofs/transfer.mjs#L62)
+
+Return the selected I.2 frame, including only justified drawing instructions.
+
 ## app/proofs/triangle.mjs
 
-[`describeUse(id)`](../app/proofs/triangle.mjs#L32)
-
-Attach the local steps of I.1 to a direct prerequisite from the checked catalogue.
-
-[`frame(step, flipped, removed = "")`](../app/proofs/triangle.mjs#L54)
+[`frame(step, flipped, removed = "")`](../app/proofs/triangle.mjs#L49)
 
 Describe one frame of I.1, with a zero-based step and a choice of intersection.
 With P1 or P3 removed, show the last justified drawing for every blocked step.
@@ -104,6 +182,40 @@ Display a labelled group of links only when the relationship exists.
 
 Move focus to the new heading before the previous links disappear from use.
 
+## app/ui/drawings.mjs
+
+[`project({ x, y })`](../app/ui/drawings.mjs#L2)
+
+Convert a Cartesian point to a coordinate pair in the 720 by 480 drawing.
+
+[`mark([x, y], label, dx, dy)`](../app/ui/drawings.mjs#L7)
+
+Draw a labeled point, offsetting its label away from the triangle.
+
+[`circle([x, y], radius, color, fresh)`](../app/ui/drawings.mjs#L13)
+
+Draw a compass stroke, animating only the newly added circle.
+
+[`tick([x, y], [u, v])`](../app/ui/drawings.mjs#L19)
+
+Draw a tick across the midpoint of a nonzero edge to denote equal length.
+
+[`triangleDiagram(view)`](../app/ui/drawings.mjs#L25)
+
+Create SVG for a trusted proof frame. All coordinates come from the model.
+
+[`segment(start, end, style, fresh = false)`](../app/ui/drawings.mjs#L42)
+
+Draw a segment between two projected points, optionally tracing the new stroke.
+
+[`arc([x, y], radius, direction, fresh)`](../app/ui/drawings.mjs#L47)
+
+Sweep the part of the D-centered circle that crosses both extensions at G and L.
+
+[`transferDiagram(view)`](../app/ui/drawings.mjs#L55)
+
+Render the two rays, compass marks and length comparisons of a validated I.2 frame.
+
 ## app/ui/map.mjs
 
 [`placeColumn(nodes, x, w, h, margin, positions)`](../app/ui/map.mjs#L9)
@@ -131,75 +243,64 @@ Mark the selected entry, its immediate connections and all affected proofs.
 
 ## app/ui/notebook.mjs
 
-[`project({ x, y })`](../app/ui/notebook.mjs#L6)
+[`mount(root)`](../app/ui/notebook.mjs#L14)
 
-Convert a Cartesian point to a coordinate pair in the 720 by 480 drawing.
+Connect the map, reference pane and proof players to a notebook document.
+Each proof keeps its step and orientation. One postulate experiment spans the map.
+- **param** {Document} root Notebook page containing the map and playback controls.
+- **returns** {void} Opens the completed I.1 preview.
 
-[`mark([x, y], label, dx, dy)`](../app/ui/notebook.mjs#L11)
-
-Draw a labeled point, offsetting its label away from the triangle.
-
-[`circle([x, y], radius, color, fresh)`](../app/ui/notebook.mjs#L17)
-
-Draw a compass stroke, animating only the newly added circle.
-
-[`tick([x, y], [u, v])`](../app/ui/notebook.mjs#L23)
-
-Draw a tick across the midpoint of a nonzero edge to denote equal length.
-
-[`diagram(view)`](../app/ui/notebook.mjs#L29)
-
-Create SVG for a trusted proof frame. All coordinates come from the model.
-
-[`mount(root)`](../app/ui/notebook.mjs#L50)
-
-Bind navigation and the postulate experiment to a notebook document.
-- **param** {Document} root Page containing the proof map and diagram controls.
-- **returns** {void} Displays the completed construction on initial load.
-
-[`get(id)`](../app/ui/notebook.mjs#L56)
+[`get(id)`](../app/ui/notebook.mjs#L23)
 
 Look up a required control in the notebook document by its unique ID.
 
-[`select(id)`](../app/ui/notebook.mjs#L61)
+[`select(id)`](../app/ui/notebook.mjs#L28)
 
-Open a map entry without resetting the saved I.1 frame or postulate choice.
+Select a proof or a reference without changing the saved frame of another proof.
 
-[`resume()`](../app/ui/notebook.mjs#L67)
+[`resume()`](../app/ui/notebook.mjs#L44)
 
-Resume the animated proof from a reference and focus its heading.
+Resume the last animated proof from a reference and focus its heading.
 
-[`show(step, flipped, removed = current.removed)`](../app/ui/notebook.mjs#L73)
+[`related()`](../app/ui/notebook.mjs#L50)
 
-Render a step and retain the current experiment unless explicitly changed.
+Visit the foundation construction in I.1 or return to the saved I.2 step.
 
-[`addFoundation(reason)`](../app/ui/notebook.mjs#L98)
+[`show(step, flipped)`](../app/ui/notebook.mjs#L56)
 
-Create a foundation link and, for a postulate, its removal control.
+Render one frame, applying the removed postulate only where it is used.
 
-[`visit()`](../app/ui/notebook.mjs#L100)
+[`addFoundation(reason)`](../app/ui/notebook.mjs#L85)
 
-Jump to this foundation's earliest use without changing the experiment.
+Create a first-use link and, for a postulate, its removal control.
 
-[`togglePostulate()`](../app/ui/notebook.mjs#L105)
+[`visit()`](../app/ui/notebook.mjs#L87)
 
-Remove this postulate at its first use, or restore it in the current frame.
+Jump to the first direct use in this proof without changing the experiment.
 
-[`back()`](../app/ui/notebook.mjs#L130)
+[`togglePostulate()`](../app/ui/notebook.mjs#L92)
 
-Move one step toward the given segment, stopping at the first frame.
+Stop at the first affected step, including indirect uses, or restore in place.
 
-[`next()`](../app/ui/notebook.mjs#L135)
+[`bindProof()`](../app/ui/notebook.mjs#L120)
+
+Rebuild proof-specific labels and buttons only when changing players.
+
+[`back()`](../app/ui/notebook.mjs#L139)
+
+Move one step toward the givens, stopping at the first frame.
+
+[`next()`](../app/ui/notebook.mjs#L144)
 
 Advance the proof or replay it after the final frame.
 
-[`flip()`](../app/ui/notebook.mjs#L140)
+[`flip()`](../app/ui/notebook.mjs#L149)
 
-Exchange the two possible intersections without changing the step.
+Exchange the equilateral tips without changing the step.
 
-[`restart()`](../app/ui/notebook.mjs#L145)
+[`restart()`](../app/ui/notebook.mjs#L154)
 
-Return to the given segment with both postulates and the upper crossing.
+Clear the experiment and reset only the current proof's playback.
 
 ## app/ui/viewport.mjs
 
@@ -250,6 +351,24 @@ Check each category and the direct citations of the first three propositions.
 [`checkDependents()`](../tests/book-one.test.mjs#L18)
 
 Follow indirect uses without counting the same proof more than once.
+
+## tests/constructions.test.mjs
+
+[`extendInDirection()`](../tests/constructions.test.mjs#L10)
+
+Check extensions on horizontal, vertical, diagonal and reversed segments.
+
+[`checkIntersections()`](../tests/constructions.test.mjs#L21)
+
+Test secants, tangents, lines that miss and intersections behind the origin.
+
+[`checkScale()`](../tests/constructions.test.mjs#L35)
+
+Check an oblique tangent and verify a large radius without overflowing its square.
+
+[`rejectBadConstructions()`](../tests/constructions.test.mjs#L45)
+
+Reject invalid points, zero directions, impossible lengths and precision loss.
 
 ## tests/explorer.test.mjs
 
@@ -323,13 +442,21 @@ Index the fixture's map buttons by their visible catalogue IDs.
 
 Check one button per entry and one correctly highlighted arrow per direct citation.
 
-[`followChain()`](../tests/map.test.mjs#L40)
+[`followChain()`](../tests/map.test.mjs#L41)
 
 Follow I.3 to I.2 and I.1, then visit a foundation without losing playback state.
 
-[`showEffects()`](../tests/map.test.mjs#L68)
+[`showEffects()`](../tests/map.test.mjs#L69)
 
 Verify blocked labels and removal styling across navigation and restoration.
+
+[`playTransfer()`](../tests/map.test.mjs#L90)
+
+Play all of I.2, compare its two solutions and resume after visiting I.1.
+
+[`transferExperiment()`](../tests/map.test.mjs#L142)
+
+Keep the global experiment consistent when changing proofs or visiting a reference.
 
 ## tests/notebook.test.mjs
 
@@ -370,6 +497,24 @@ A horizontal base has two mirrored tips.
 [`verifyLengthsAndOrientation()`](../tests/plane.test.mjs#L38)
 
 Both tips preserve side lengths and orientation for 80 different bases.
+
+## tests/transfer.test.mjs
+
+[`close(left, right)`](../tests/transfer.test.mjs#L8)
+
+Compare two lengths within the accumulated error of the geometric constructions.
+
+[`checkTransfer()`](../tests/transfer.test.mjs#L13)
+
+Verify equal radii, collinearity and the subtraction argument over rotated bases.
+
+[`rejectBadTransfer()`](../tests/transfer.test.mjs#L33)
+
+Refuse a missing base, zero-length given segment or invalid crossing choice.
+
+[`checkTransferSteps()`](../tests/transfer.test.mjs#L45)
+
+Validate every visible step and distinguish direct from inherited uses of P3.
 
 ## tests/triangle.test.mjs
 

@@ -7,12 +7,13 @@
    use **Go to selected entry** and **Back to proof map** to move between panes.
 2. Select **I.3**. The darker arrows show all direct connections to that
    selection. Follow each arrowhead toward the prerequisite.
-3. In the detail pane, choose **I.2** under **Requires**, then follow **I.1**.
-   The first two entries have reading notes. I.1 has an interactive proof.
+3. In the detail pane, choose **I.2** under **Requires**, then **Review I.1**.
+   Both have interactive proofs. I.3 has reading notes.
 4. Choose **P2**. Its detail pane explains the postulate. Under **Used directly
    by** you will see I.2. I.3 needs P2 indirectly, so it does not appear here.
 5. Select **Return to I.1** to resume the same step, crossing and postulate
-   experiment. Select **Reset I.1** to start with the original choices.
+   experiment. The return button names whichever proof you visited last.
+   **Reset I.1** clears the experiment and resets the current proof.
 
 ![Map diagram with I.1 selected and its connections highlighted](proof-map.svg)
 
@@ -47,7 +48,31 @@ currently covers I.1 through I.3 and their shared foundations.
 
 ![Two choices of C on the same base](intersections.svg)
 
-## Locate a foundation in the proof
+## Walk through I.2
+
+1. Select **I.2**. The first frame shows point A and the green segment BC.
+   The goal is to construct a segment of the same length starting at A.
+2. Select **Next step** to join A to B.
+3. Advance to construct DAB using I.1. Try **Flip D** for the other
+   equilateral triangle. **Review I.1** opens the earlier proof.
+   **Return to I.2** restores this step and the side you chose.
+4. Advance to extend DA beyond A and DB beyond B.
+5. Advance to draw the circle centered at B through C. Its intersection
+   beyond B is G, so BG equals BC.
+6. Advance to sweep the orange arc centered at D through G. It meets
+   the extension beyond A at L. Thus DL and DG are equal radii.
+7. Advance to subtract DA and DB. These are equal sides of the triangle,
+   so the remainders AL and BG are equal. Look for their matching ticks.
+8. Advance to compare the orange copy AL with the original green BC. Each
+   equals BG. Flip D and check that the same equality holds on the other side.
+
+![The given segment BC and the copy AL have matching ticks](segment-transfer.svg)
+
+**Back** reverses one step. **Reset I.2** returns to the givens, restores
+the upper choice of D and clears the postulate experiment. Each proof keeps
+its own position and orientation until you reload the page.
+
+## Locate a foundation in I.1
 
 **Given · Segment AB** identifies the starting object. You can still see AB
 when P1 is removed because it was supplied with the problem.
@@ -67,7 +92,7 @@ foundations used at the current step.
 **Start proof** replays the construction with the current choice of crossing.
 The browser's reduced-motion preference turns off the drawing animation.
 
-## Remove a postulate
+## Remove a postulate in I.1
 
 1. Under **Remove a postulate** in the proof map, choose **Remove P3**.
    The notebook jumps to step 2. AB is given, but neither circle can be drawn.
@@ -83,6 +108,22 @@ The browser's reduced-motion preference turns off the drawing animation.
 4. Choose **Restore P1** to compare the same step with both postulates.
    **Back**, **Next step** and **Start proof** keep the experiment active.
    Selecting **Reset I.1** clears the experiment.
+
+## Compare missing postulates in I.2
+
+Choose **I.2** and remove one postulate at a time. The map shows which
+proofs are blocked. The drawing stops at the last justified step.
+
+| Removed | First blocked step | What remains |
+| --- | --- | --- |
+| P1 | 2 | A and BC are given. AB cannot be drawn. |
+| P2 | 4 | Triangle DAB is complete. Its sides cannot be extended. |
+| P3 | 3 | AB is drawn. The construction of D in I.1 needs circles. |
+
+**Jump to first use** shows the first direct citation. For P3 this is step 5,
+even though removing it already blocks step 3 through I.1. Try removing P2
+and selecting **Review I.1**. I.1 still works. Return to I.2 and select
+**Restore P2** to extend the sides.
 
 The experiment shows where this particular argument needs each postulate.
 It makes no claim that an alternative proof is impossible.
