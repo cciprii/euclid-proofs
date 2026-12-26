@@ -1,8 +1,9 @@
 import { equilateralTips, point } from "../math/plane.mjs";
-import { bookOne } from "./book-one.mjs";
+import { sequence } from "./playback.mjs";
 
-export const proposition = bookOne.get("I.1");
-export const laterProofs = Object.freeze(bookOne.dependents(proposition.id));
+export const heading = "Construct an equilateral triangle";
+export const given = "Segment AB";
+export const vertexLabel = "C";
 
 const steps = [
   ["Begin with a segment", "Segment AB is given at the start. Its length determines all three sides of the triangle."],
@@ -28,18 +29,12 @@ const uses = {
   D20: { steps: [5] },
 };
 
-/** Attach the local steps of I.1 to a direct prerequisite from the checked catalogue. */
-function describeUse(id) {
-  const { steps, missing } = uses[id];
-  return Object.freeze({ ...bookOne.get(id), steps: Object.freeze(steps), missing });
-}
-
-export const reasons = Object.freeze(proposition.requires.map(describeUse));
+const playback = sequence("I.1", steps, uses);
+export const { proposition, reasons, laterProofs, lastStep } = playback;
 
 const a = point(-1, 0);
 const b = point(1, 0);
 const tips = equilateralTips(a, b);
-export const lastStep = steps.length - 1;
 
 /**
  * Describe one frame of I.1, with a zero-based step and a choice of intersection.
@@ -52,33 +47,10 @@ export const lastStep = steps.length - 1;
  * @throws {TypeError} The intersection choice is not boolean.
  */
 export function frame(step, flipped, removed = "") {
-  if (!Number.isInteger(step) || step < 0 || step > lastStep) {
-    throw new RangeError("Unknown construction step.");
-  }
-  if (typeof flipped !== "boolean") {
-    throw new TypeError("Choose one of the two intersections.");
-  }
-  const foundations = [];
-  let omitted;
-  for (const reason of reasons) {
-    if (reason.steps.includes(step)) foundations.push(reason);
-    if (reason.id === removed && reason.kind === "postulate") omitted = reason;
-  }
-  if (removed !== "" && !omitted) throw new RangeError("Choose P1 or P3.");
-
-  const [action, detail] = steps[step];
-  const firstBlocked = omitted ? omitted.steps[0] : steps.length;
-  const blocked = step >= firstBlocked;
-  const visible = Math.min(step, firstBlocked - 1);
-  const title = blocked ? `Blocked · ${action}` : action;
-  const explanation = blocked
-    ? `${omitted.missing} The drawing stops at step ${firstBlocked}.`
-    : detail;
-  const impact = omitted
-    ? `Without ${removed}, steps ${firstBlocked + 1}–${steps.length} lose their justification. Select Restore to compare.`
-    : "Remove one postulate to see where this proof first breaks.";
+  const state = playback.read(step, flipped, removed);
+  const { visible } = state;
   return {
-    step, flipped, removed, blocked, impact, title, explanation, foundations,
+    ...state,
     a, b, c: tips[Number(flipped)], radius: b.x - a.x,
     circleA: visible >= 1, circleB: visible >= 2, vertex: visible >= 3,
     sides: visible >= 4, equal: visible === lastStep,
