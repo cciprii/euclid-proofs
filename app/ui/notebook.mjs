@@ -1,54 +1,21 @@
 import { mountMap } from "./map.mjs";
 import { showDetails } from "./details.mjs";
-import { frame, lastStep, laterProofs, proposition, reasons } from "../proofs/triangle.mjs";
+import { players } from "../proofs/players.mjs";
+import { triangleDiagram, transferDiagram } from "./drawings.mjs";
 
-/** Convert a Cartesian point to a coordinate pair in the 720 by 480 drawing. */
-function project({ x, y }) {
-  return [360 + 102 * x, 240 - 102 * y];
-}
-
-/** Draw a labeled point, offsetting its label away from the triangle. */
-function mark([x, y], label, dx, dy) {
-  return `<circle class="pin" cx="${x}" cy="${y}" r="5"/>
-    <text x="${x + dx}" y="${y + dy}">${label}</text>`;
-}
-
-/** Draw a compass stroke, animating only the newly added circle. */
-function circle([x, y], radius, color, fresh) {
-  return `<circle class="compass ${color}${fresh ? " draw" : ""}" cx="${x}" cy="${y}"
-    r="${radius * 102}" pathLength="1"/>`;
-}
-
-/** Draw a tick across the midpoint of a nonzero edge to denote equal length. */
-function tick([x, y], [u, v]) {
-  const angle = Math.atan2(v - y, u - x) * 180 / Math.PI;
-  return `<path class="tick" transform="translate(${(x + u) / 2} ${(y + v) / 2}) rotate(${angle})" d="M0 -7 V7"/>`;
-}
-
-/** Create SVG for a trusted proof frame. All coordinates come from the model. */
-function diagram(view) {
-  const a = project(view.a);
-  const b = project(view.b);
-  const c = project(view.c);
-  const direction = view.flipped ? -1 : 1;
-  return [
-    view.circleA && circle(a, view.radius, "teal", view.step === 1),
-    view.circleB && circle(b, view.radius, "clay", view.step === 2),
-    view.sides && `<polygon points="${a} ${b} ${c}" pathLength="1" class="${view.equal ? "complete" : "draw"}"/>`,
-    `<path class="base" d="M${a} L${b}"/>`,
-    view.equal && tick(a, b), view.equal && tick(b, c), view.equal && tick(c, a),
-    mark(a, "A", -16, direction * 26), mark(b, "B", 16, direction * 26),
-    view.vertex && mark(c, "C", 0, direction * -24),
-  ].filter(Boolean).join("");
-}
+const diagrams = { "I.1": triangleDiagram, "I.2": transferDiagram };
 
 /**
- * Bind navigation and the postulate experiment to a notebook document.
- * @param {Document} root Page containing the proof map and diagram controls.
- * @returns {void} Displays the completed construction on initial load.
+ * Connect the map, reference pane and proof players to a notebook document.
+ * Each proof keeps its step and orientation. One postulate experiment spans the map.
+ * @param {Document} root Notebook page containing the map and playback controls.
+ * @returns {void} Opens the completed I.1 preview.
  */
 export function mount(root) {
+  let active;
   let current;
+  let removed = "";
+  const saved = new Map();
   const links = new Map();
   const toggles = new Map();
 
@@ -57,56 +24,79 @@ export function mount(root) {
     return root.getElementById(id);
   }
 
-  /** Open a map entry without resetting the saved I.1 frame or postulate choice. */
+  /** Select a proof or a reference without changing the saved frame of another proof. */
   function select(id) {
-    showDetails(root, id, select);
-    highlight(id, current.removed);
+    const nextProof = players[id];
+    if (!nextProof) {
+      showDetails(root, id, select);
+      highlight(id, removed);
+      return;
+    }
+    if (active !== nextProof) {
+      active = nextProof;
+      bindProof();
+    }
+    const position = saved.get(id);
+    show(position?.step ?? 0, position?.flipped ?? false);
   }
 
-  /** Resume the animated proof from a reference and focus its heading. */
+  /** Resume the last animated proof from a reference and focus its heading. */
   function resume() {
-    select(proposition.id);
+    select(active.proposition.id);
     get("heading").focus();
   }
 
-  /** Render a step and retain the current experiment unless explicitly changed. */
-  function show(step, flipped, removed = current.removed) {
-    current = frame(step, flipped, removed);
-    select(proposition.id);
-    get("construction").innerHTML = diagram(current);
+  /** Visit the foundation construction in I.1 or return to the saved I.2 step. */
+  function related() {
+    select(active.proposition.id === "I.2" ? "I.1" : "I.2");
+    get("heading").focus();
+  }
+
+  /** Render one frame, applying the removed postulate only where it is used. */
+  function show(step, flipped) {
+    const id = active.proposition.id;
+    const relevant = !removed || toggles.has(removed);
+    current = active.frame(step, flipped, relevant ? removed : "");
+    saved.set(id, { step, flipped });
+    showDetails(root, id, select);
+    highlight(id, removed);
+    get("construction").innerHTML = diagrams[id](current);
     get("caption").textContent = current.title;
     get("caption").setAttribute("data-blocked", String(current.blocked));
     get("explanation").textContent = current.explanation;
-    get("impact").textContent = current.impact;
-    get("position").textContent = `Step ${step + 1} of ${lastStep + 1}`;
+    get("impact").textContent = relevant ? current.impact : `${removed} is removed in I.2. I.1 does not use it.`;
+    get("position").textContent = `Step ${step + 1} of ${active.lastStep + 1}`;
     get("progress").value = step + 1;
     get("back").disabled = step === 0;
-    get("next").textContent = step === lastStep ? "Start proof ↻" : "Next step →";
+    get("next").textContent = step === active.lastStep ? "Start proof ↻" : "Next step →";
     get("flip").disabled = !current.vertex;
     get("flip").setAttribute("aria-pressed", String(flipped));
     for (const [reason, link] of links) {
       link.classList.toggle("active", current.foundations.includes(reason));
       link.classList.toggle("removed", reason.id === removed);
     }
-    for (const [id, toggle] of toggles) {
-      toggle.setAttribute("aria-pressed", String(id === removed));
-      toggle.textContent = id === removed ? `Restore ${id}` : `Remove ${id}`;
+    for (const [key, toggle] of toggles) {
+      toggle.setAttribute("aria-pressed", String(key === removed));
+      toggle.textContent = key === removed ? `Restore ${key}` : `Remove ${key}`;
     }
   }
 
-  /** Create a foundation link and, for a postulate, its removal control. */
+  /** Create a first-use link and, for a postulate, its removal control. */
   function addFoundation(reason) {
-    /** Jump to this foundation's earliest use without changing the experiment. */
+    /** Jump to the first direct use in this proof without changing the experiment. */
     function visit() {
       show(reason.steps[0], current.flipped);
     }
 
-    /** Remove this postulate at its first use, or restore it in the current frame. */
+    /** Stop at the first affected step, including indirect uses, or restore in place. */
     function togglePostulate() {
-      if (current.removed === reason.id) {
-        show(current.step, current.flipped, "");
+      if (removed === reason.id) {
+        removed = "";
+        show(current.step, current.flipped);
       } else {
-        show(reason.steps[0], current.flipped, reason.id);
+        removed = reason.id;
+        const blocked = active.frame(active.lastStep, current.flipped, removed);
+        show(blocked.visible + 1, current.flipped);
       }
     }
 
@@ -126,34 +116,53 @@ export function mount(root) {
     }
   }
 
-  /** Move one step toward the given segment, stopping at the first frame. */
+  /** Rebuild proof-specific labels and buttons only when changing players. */
+  function bindProof() {
+    const id = active.proposition.id;
+    links.clear();
+    toggles.clear();
+    get("reasons").replaceChildren();
+    get("postulates").replaceChildren();
+    for (const reason of active.reasons) addFoundation(reason);
+    get("given").textContent = active.given;
+    get("construction").setAttribute("aria-label", active.heading);
+    get("experiment").textContent = `Remove a postulate from ${id}`;
+    get("resume").textContent = `Return to ${id}`;
+    get("restart").textContent = `↻ Reset ${id}`;
+    get("related").textContent = id === "I.2" ? "Review I.1" : saved.has("I.2") ? "Return to I.2" : "Open I.2";
+    get("flip").textContent = "↕ Flip " + active.vertexLabel;
+    get("later-proofs").textContent = `Later proofs that rely on ${id} include ${active.laterProofs.join(", ")}.`;
+    get("progress").max = active.lastStep + 1;
+  }
+
+  /** Move one step toward the givens, stopping at the first frame. */
   function back() {
     show(Math.max(0, current.step - 1), current.flipped);
   }
 
   /** Advance the proof or replay it after the final frame. */
   function next() {
-    show((current.step + 1) % (lastStep + 1), current.flipped);
+    show((current.step + 1) % (active.lastStep + 1), current.flipped);
   }
 
-  /** Exchange the two possible intersections without changing the step. */
+  /** Exchange the equilateral tips without changing the step. */
   function flip() {
     show(current.step, !current.flipped);
   }
 
-  /** Return to the given segment with both postulates and the upper crossing. */
+  /** Clear the experiment and reset only the current proof's playback. */
   function restart() {
-    show(0, false, "");
+    removed = "";
+    show(0, false);
   }
 
   const highlight = mountMap(root, select);
   get("resume").onclick = resume;
-  get("later-proofs").textContent = `Later proofs that rely on ${proposition.id} include ${laterProofs.join(", ")}.`;
-  for (const reason of reasons) addFoundation(reason);
-  get("progress").max = lastStep + 1;
+  get("related").onclick = related;
   get("back").onclick = back;
   get("next").onclick = next;
   get("flip").onclick = flip;
   get("restart").onclick = restart;
-  show(lastStep, false, "");
+  saved.set("I.1", { step: players["I.1"].lastStep, flipped: false });
+  select("I.1");
 }

@@ -125,3 +125,9 @@ progress { flex: 1; width: 0; height: 7px; accent-color: var(--teal) }
   #construction { height: auto; margin-bottom: 52px }
   footer { gap: 10px }
 }
+#related { font-size: 14px; padding: 6px 10px; color: var(--teal) }
+.extension, .original, .copy, .radius { fill: none; stroke-linecap: round }
+.extension { stroke: var(--muted); stroke-width: 2 }
+.original { stroke: var(--teal); stroke-width: 5 }
+.copy { stroke: var(--clay); stroke-width: 5 }
+.radius { stroke: var(--ink); stroke-width: 3 }
